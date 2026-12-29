@@ -169,3 +169,5 @@ h1{display:flex;flex-direction:column;background:var(--red);-webkit-background-c
 #chest{background:rgba(92,16,8,.94)}
 #err{background:var(--deep)}
 @media (orientation:landscape) and (max-height:520px){#title .box{max-width:none;width:100%;align-items:flex-start}h1{font-size:clamp(30px,13vh,60px)}#title #bStart{width:260px;font-size:20px;padding:10px}#title .row{position:absolute;right:0;bottom:0}}
+#title .chip[data-rotate]{width:auto;padding:0 14px;font-size:15px;white-space:nowrap}
+html:not(.can-rotate) [data-rotate]{display:none}

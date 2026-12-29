@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#c8281e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E🍜%3C/text%3E%3C/svg%3E">
 <title>국물 사수 배달점프</title>
+<script src="js/rotate.js"></script>
 <meta name="description" content="배달 오토바이가 고장 나서 스키 점프대로 짬뽕을 배달하는 3D 점프 게임">
 <meta property="og:title" content="국물 사수 배달점프">
 <meta property="og:description" content="머리에 짬뽕을 이고 뛰어내립니다. 국물이 남으면 배달 성공.">
@@ -40,7 +41,7 @@
   <div id="duel" class="hide"></div>
   <button class="big" id="bStart">배달 출발</button>
   <button class="chip" id="bVersus">🛵 1:1 배달 대결</button>
-  <div class="row"><button class="chip" id="bDemo" aria-label="자동">🤖</button><button class="chip" id="bReel" aria-label="릴스">🎬</button><button class="chip" id="bShot" aria-label="8장 저장">🖼️</button><button class="chip" id="bSet2" aria-label="설정">⚙️</button></div>
+  <div class="row"><button class="chip" id="bDemo" aria-label="자동">🤖</button><button class="chip" id="bReel" aria-label="릴스">🎬</button><button class="chip" id="bShot" aria-label="8장 저장">🖼️</button><button class="chip" id="bSet2" aria-label="설정">⚙️</button><button class="chip" data-rotate>🔄 화면 회전</button></div>
  </div>
 </div>
 <div id="slots" class="screen safe dim hide"><div class="box"><h2>💾 세이브 슬롯</h2><div id="slotList" class="box"></div><button class="chip" id="bBack">↩ 뒤로</button></div></div>
@@ -70,7 +71,7 @@
   <button class="opt" data-k="flash"><span>⚡ 번쩍임</span><b></b></button>
   <button class="opt" data-k="vib"><span>📳 진동</span><b></b></button>
   <button class="opt" data-k="ghost"><span>👻 내 고스트</span><b></b></button>
-  <div class="row"><button class="chip" id="bFull">⛶ 전체화면</button></div>
+  <div class="row"><button class="chip" id="bFull">⛶ 전체화면</button><button class="chip" data-rotate>🔄 화면 회전</button></div>
   <div style="font-size:14px;line-height:1.9">🚀 Space·클릭: 출발 → 끝에서 점프 → 공중 묘기<br>🕹️ ↑↓·마우스: 스키를 초록 선에 맞춰 국물 지키기<br>🔥 연속 배달할수록 💎 증가 · 🎁 배달하면 상자</div>
   <button class="big" id="bClose">확인</button>
  </div>
@@ -102,6 +103,7 @@
 <script defer src="js/flow.js"></script>
 <script defer src="js/capture.js"></script>
 <script defer src="js/input.js"></script>
+<script defer src="js/rotate-button.js"></script>
 <script defer src="js/versus-common.js"></script>
 <script defer src="js/versus.js"></script>
 <script defer src="js/main.js"></script>
