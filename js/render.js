@@ -17,7 +17,18 @@ function blur(src,tmp){
  blurM.uniforms.s.value=src.texture;blurM.uniforms.d.value.set(1/src.width,0);pass(blurM,tmp);
  blurM.uniforms.s.value=tmp.texture;blurM.uniforms.d.value.set(0,1/src.height);pass(blurM,src);
 }
+const blurC=new THREE.Vector3(),post3=GX.attach({renderer,camera,comp:finM,src:'s',uv:'v'});
+let fastBlur=0;
+shadow.proxy(pine,'cone');
+shadow.cast(houses,skier,lamp,post);
 function render(){
+ const run=G.state==='inrun'||G.state==='flight';
+ fastBlur=lerp(fastBlur,run?clamp((G.vx-16)/45,0,.55)+(G.fever>0?.35:0):0,.12);
+ post3.blur=screen==='game'?fastBlur*.8:0;blurC.set(G.x,G.y+1,0).project(camera);post3.x=clamp(blurC.x*.5+.5,0,1);post3.y=clamp(blurC.y*.5+.5,0,1);
+ post3.flare=.45*post3.sun(sunDir.x,sunDir.y,sunDir.z,true);
+ clouds.update(G.time*1.4);
+ shadow.update(G.x+3,G.state==='flight'?(G.y+hy(G.x))*.5:G.y,-2,G.x+30,hy(G.x+30),-30);
+ post3.before(main);
  renderer.setRenderTarget(main);renderer.render(scene,camera);
  if(opt.bloom){
   brightM.uniforms.s.value=main.texture;brightM.uniforms.px.value.set(1/main.width,1/main.height);pass(brightM,r1);
@@ -26,6 +37,7 @@ function render(){
  }
  finM.uniforms.s.value=main.texture;finM.uniforms.a.value=r1.texture;finM.uniforms.b.value=r3.texture;
  finM.uniforms.k.value=opt.bloom?1:0;finM.uniforms.fl.value=G.flash;finM.uniforms.fv.value=skyMat.uniforms.fv.value;
+ post3.after(main);
  pass(finM,null);
 }
 

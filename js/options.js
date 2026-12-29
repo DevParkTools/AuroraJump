@@ -13,6 +13,7 @@ rows:[
 optFlag('screen','화면 흔들림',opt,'shake',()=>{G.shake=0;saveOpt()}),
 optFlag('screen','번쩍임',opt,'flash',()=>{G.flash=0;saveOpt()}),
 optFlag('screen','빛 번짐',opt,'bloom',saveOpt),
+optFlag('screen','특수 효과',GX,'on',GX.save,'그림자, 구름, 속도감 효과입니다. 화면이 끊기면 꺼 주세요'),
 ...CTRL.rows({}),
 optFlag('control','진동',opt,'vib',saveOpt),
 {tab:'control',type:'note',label:'조작 방법',hint:'점프 버튼으로 출발하고, 점프대 끝에서 다시 누릅니다. 공중에서 누르면 묘기입니다. 조이스틱을 위아래로 움직여 스키를 초록 선에 맞춥니다. PC는 Space와 ↑↓입니다.'},

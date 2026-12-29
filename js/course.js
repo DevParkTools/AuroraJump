@@ -24,16 +24,16 @@ const lamp=instanced(G3('lamp'),vc(glowMat(0xffffff)),160);
 const strut=instanced(G3('strut'),lam(0x5a7cc8,0x101c44),16);
 function placeCourse(){
  inrunT();hillT();
- trees.forEach(([x,z,k],i)=>{const y=hy(x)+(z>-30?lerp(.1,-1.2,(-z-12)/18):lerp(-1.2,-7,(-z-30)/60));put(pine,i,x,y+1.2*k,z,k,k,k);put(snowCap,i,x,y+1.2*k,z,k,k,k)});
+ trees.forEach(([x,z,k],i)=>{const y=gy(x,z);put(pine,i,x,y+1.2*k,z,k,k,k);put(snowCap,i,x,y+1.2*k,z,k,k,k)});
  for(let i=0;i<200;i++){
   const x=-64+i*2.6,c=i%2?0xe8301c:0xffc020;
   put(post,i*2,x,hy(x)+1,-7.6,1,1,1,c);put(post,i*2+1,x,hy(x)+1,7.6,1,.35,1,c);
  }
- for(let i=0;i<HN;i++){const x=L*.8+i*(L*.2+240)/HN+(i*13%7),z=-(17+i*11%19),y=hy(x)+(z>-30?lerp(.1,-1.2,(-z-12)/18):lerp(-1.2,-7,(-z-30)/60)),k=.9+(i%3)*.18;put(houses,i,x,y-.1,z,k,k,k);for(let j=0;j<520;j++){const t=trees[j];if(Math.abs(t[0]-x)<4.5&&Math.abs(t[1]-z)<5){put(pine,j,0,-999,0,0,0,0);put(snowCap,j,0,-999,0,0,0,0)}}}
+ for(let i=0;i<HN;i++){const x=L*.8+i*(L*.2+240)/HN+(i*13%7),z=-(17+i*11%19),y=gy(x,z),k=.9+(i%3)*.18;put(houses,i,x,y-.1,z,k,k,k);for(let j=0;j<520;j++){const t=trees[j];if(Math.abs(t[0]-x)<4.5&&Math.abs(t[1]-z)<5){put(pine,j,0,-999,0,0,0,0);put(snowCap,j,0,-999,0,0,0,0)}}}
  const gd=goalDist(cur);
  for(let i=0;i<18;i++){const x=i<17?20*(i+1):gd;put(mark,i,x,hy(x)+(i<17?.08:.14),0,i<17?1:3,1,1,i===17?0xff5070:x%100===0?0xffd24a:0x1f7f9c,slopeAng(x))}
  for(let i=0;i<12;i++){const x=20+i*40,c=i%2?0x3a1006:0x3a2806;put(beam,i,x,hy(x)+19,-19,1,1,1,c,(i%2?.12:-.12))}
- for(let i=0;i<160;i++){const x=rnd(L*.75,L+260),z=-rnd(12,90);put(lamp,i,x,hy(x)+rnd(.4,1.6),z,1,1,1,i%3?0xffb15c:0x8fe9ff)}
+ for(let i=0;i<160;i++){const x=rnd(L*.75,L+260),z=-rnd(12,90);put(lamp,i,x,gy(x,z)+rnd(.4,1.6),z,1,1,1,i%3?0xffb15c:0x8fe9ff)}
  for(let i=0;i<16;i++){const x=-100+Math.floor(i/2)*12,h=12;put(strut,i,x,hy(x)-h/2-.3,i%2?-6:6,1,h,1)}
  for(const m of [houses,pine,snowCap,post,mark,beam,lamp,strut]){m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true}
 }
@@ -59,7 +59,7 @@ let setKind='';
 function setStage(i){
  cur=i;const t=STAGES[i];L=t.L;D=t.D;setKind=t.set;
  const u=skyMat.uniforms;u.hi.value.set(t.hi);u.lo.value.set(t.lo);u.ca.value.set(t.a);u.cb.value.set(t.b);
- scene.fog.color.set(t.lo);snowMat.uniforms.fog.value.set(t.lo);snowMat.uniforms.tint.value.set(t.tint);
+ scene.fog.color.set(t.lo);snowMat.uniforms.fog.value.set(t.lo);snowMat.uniforms.tint.value.set(t.tint);snowMat.uniforms.rc.value.set(t.ridge);snowMat.uniforms.sc.value.set(t.b);post3.sunColor.set(t.b);clouds.uniforms.cov.value=t.snow>1?.62:t.set==='moon'||t.set==='meteor'?.46:.53;
  ridgeFar.material.color.set(t.ridge);ridgeNear.material.color.set(t.ridge);treeMat.color.set(t.tree).multiplyScalar(2.2);peakLo.value.set(t.lo);peakM.color.set(t.ridge).multiplyScalar(1.5);
  whale.visible=t.set==='whale';moon.visible=t.set==='moon';serpent.visible=dhead.visible=t.set==='serpent';
  floaters.visible=t.set==='lantern'||t.set==='crystal'||t.set==='fire';
