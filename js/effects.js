@@ -94,8 +94,6 @@ for(let i=0;i<RN;i++){
  rings.push({m,shapes,x:0,y:0,on:false,kind:'ring'});
 }
 
-const VN=70,speedL=instanced(new THREE.BoxGeometry(1,.03,.03),glowMat(0x9fdcff),VN);
-const vl=[];for(let i=0;i<VN;i++)vl.push([rnd(-24,24),rnd(-7,9),rnd(-9,6)]);
 const CN=260,crowd=instanced(G3('person'),lam(0xffffff,0x222244),CN),sticks=instanced(G3('stick'),vc(glowMat(0xffffff)),CN),faces=new THREE.InstancedMesh(G3('personFace',1),bas(0xffffff),CN);
 faces.instanceMatrix=crowd.instanceMatrix;faces.frustumCulled=false;scene.add(faces);
 const crowdP=[];for(let i=0;i<CN;i++){crowdP.push([rnd(.3,1),-rnd(8.6,11.6),rnd(0,6.3)]);put(crowd,i,0,0,0,1,1,1,PAL[i%5]);put(sticks,i,0,0,0,1,1,1,PAL[(i*3)%5])}
@@ -141,12 +139,6 @@ function updShow(dt){
   put(crowd,i,x,y,c[1],1,1,1);put(sticks,i,x+.3,y+.9,c[1],1,1,1,undefined,Math.sin(T*(cheer?11:3)+c[2])*.7);
  }
  crowd.instanceMatrix.needsUpdate=sticks.instanceMatrix.needsUpdate=true;
- const fast=G.state==='flight'||G.state==='inrun'?clamp((G.vx-20)/16,0,1)+(G.fever>0?.6:0):0;
- speedL.visible=fast>.05&&opt.flash;
- if(speedL.visible){
-  for(let i=0;i<VN;i++){const v=vl[i];v[0]=wrap(v[0]-G.vx*1.8*dt,-24,24);put(speedL,i,G.x+v[0],G.y+v[1],v[2],fast*3.2,fast,fast)}
-  speedL.instanceMatrix.needsUpdate=true;
- }
  for(let i=0;i<8;i++){const q=pillars[i];if(q.t>=1)continue;q.t+=dt*.9;const e=Math.min(1,q.t*3),w=(1-q.t)*1.3;q.m.scale.set(w,30*e,w);q.m.material.opacity=(1-q.t)*.3;q.m.visible=q.t<1}
  const dz=G.state==='crash';dizzy.visible=dz;
  if(dz){for(let i=0;i<5;i++){const a=T*6+i*1.256;put(dizzy,i,G.x+Math.cos(a)*1.1,G.y+2.3,Math.sin(a)*1.1,1,1,1)}dizzy.instanceMatrix.needsUpdate=true}

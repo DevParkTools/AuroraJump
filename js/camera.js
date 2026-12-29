@@ -18,9 +18,9 @@ function wantCamera(){
 function snapCamera(){wantCamera();camPos.copy(wantPos);camLook.copy(wantLook);applyCamera(0)}
 function applyCamera(dt){
  camera.position.copy(camPos);
- if(G.shake>0){const s=G.shake*G.shake*.6;camera.position.x+=rnd(-s,s);camera.position.y+=rnd(-s,s);G.shake=Math.max(0,G.shake-dt*2.2)}
+ if(G.shake>0){const s=G.shake*G.shake*.25;camera.position.x+=rnd(-s,s);camera.position.y+=rnd(-s,s);G.shake=Math.max(0,G.shake-dt*2.2)}
  camera.lookAt(camLook);
- const fov=baseFov-G.punch*9+(G.fever>0?5:0);
+ const fov=baseFov-G.punch*2.5;
  if(Math.abs(camera.fov-fov)>.05){camera.fov=fov;camera.updateProjectionMatrix()}
 }
 function updCamera(dt){
@@ -39,7 +39,7 @@ function updWorld(dt){
  ridgeFar.position.set(camera.position.x*.96,camera.position.y,camera.position.z);
  ridgeNear.position.set(camera.position.x*.9,camera.position.y,camera.position.z);peakG.position.set(camera.position.x*.93,camera.position.y,camera.position.z);ridgeNear.visible=ridgeFar.visible=false;
  skyMat.uniforms.t.value=snowMat.uniforms.t.value=G.time;
- const f=G.fever>0?1:0;
+ const f=G.fever>0?.45:0;
  skyMat.uniforms.fv.value=lerp(skyMat.uniforms.fv.value,f,damp(5,dt));
  snowMat.uniforms.fv.value=skyMat.uniforms.fv.value;
  snowMat.uniforms.cam.value.copy(camera.position);
