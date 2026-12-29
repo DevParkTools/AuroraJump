@@ -40,10 +40,10 @@ function fitStage(){
  fixed=target?(target===1?[1080,1080]:[1080,1920]):null;
  let bw,bh;
  if(fixed){bw=fixed[0];bh=fixed[1]}
- else{const r=Math.min(window.devicePixelRatio||1,[2,1.5,1.25,1][quality]);bw=Math.round(w*r);bh=Math.round(h*r);const m=3840/Math.max(bw,bh);if(m<1){bw=Math.round(bw*m);bh=Math.round(bh*m)}}
+ else{const r=GFX.ratio(w,h);bw=Math.round(w*r);bh=Math.round(h*r);const m=3840/Math.max(bw,bh);if(m<1){bw=Math.round(bw*m);bh=Math.round(bh*m)}}
  bw=Math.max(2,bw);bh=Math.max(2,bh);
  renderer.setPixelRatio(1);renderer.setSize(bw,bh,false);
- const samples=quality===0?4:quality===1?2:0;
+ const samples=[4,4,2,0][quality];
  if(main.samples!==samples){main.samples=samples;main.dispose()}
  main.setSize(bw,bh);
  r1.setSize(Math.max(1,bw>>2),Math.max(1,bh>>2));r2.setSize(r1.width,r1.height);
@@ -55,10 +55,4 @@ function applyQuality(){
  pmax=[PN,1100,750,450][quality];if(pi>=pmax)pi=0;
  fitStage();
 }
-let fAcc=0,fN=0,fWarm=3;
-function autoQuality(rdt){
- if(fixed||G.paused||document.hidden)return;
- if(fWarm>0){fWarm-=rdt;return}
- fAcc+=rdt;fN++;
- if(fAcc>=2){if(fAcc/fN>.0195&&quality<3){quality++;applyQuality();fWarm=1}fAcc=0;fN=0}
-}
+function autoQuality(raw){if(!fixed&&!G.paused)GFX.tick(raw)}

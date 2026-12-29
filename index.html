@@ -6,12 +6,12 @@
 <meta name="theme-color" content="#c8281e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E🍜%3C/text%3E%3C/svg%3E">
 <title>국물 사수 배달점프</title>
-<script src="js/rotate.js"></script>
+<script src="js/rotate.js?v=1229q"></script>
 <meta name="description" content="배달 오토바이가 고장 나서 스키 점프대로 짬뽕을 배달하는 3D 점프 게임">
 <meta property="og:title" content="국물 사수 배달점프">
 <meta property="og:description" content="머리에 짬뽕을 이고 뛰어내립니다. 국물이 남으면 배달 성공.">
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/versus.css">
+<link rel="stylesheet" href="css/style.css?v=1229q">
+<link rel="stylesheet" href="css/versus.css?v=1229q">
 </head>
 <body>
 <div id="stage">
@@ -62,20 +62,6 @@
   </div>
  </div>
 </div>
-<div id="settings" class="screen safe dim hide">
- <div class="box">
-  <h2>⚙️ 설정</h2>
-  <button class="opt" data-k="sound"><span>🔊 소리</span><b></b></button>
-  <button class="opt" data-k="bloom"><span>✨ 블룸</span><b></b></button>
-  <button class="opt" data-k="shake"><span>🫨 흔들림</span><b></b></button>
-  <button class="opt" data-k="flash"><span>⚡ 번쩍임</span><b></b></button>
-  <button class="opt" data-k="vib"><span>📳 진동</span><b></b></button>
-  <button class="opt" data-k="ghost"><span>👻 내 고스트</span><b></b></button>
-  <div class="row"><button class="chip" id="bFull">⛶ 전체화면</button><button class="chip" data-rotate>🔄 화면 회전</button></div>
-  <div style="font-size:14px;line-height:1.9">🚀 Space·클릭: 출발 → 끝에서 점프 → 공중 묘기<br>🕹️ ↑↓·마우스: 스키를 초록 선에 맞춰 국물 지키기<br>🔥 연속 배달할수록 💎 증가 · 🎁 배달하면 상자</div>
-  <button class="big" id="bClose">확인</button>
- </div>
-</div>
 <div id="gallery" class="screen safe dim hide"><div class="box" style="max-width:760px"><div class="row"><button class="chip" id="bAll">⬇️ 모두 저장</button><button class="chip" id="bGclose">✖ 닫기</button></div><div class="gal" id="gal"></div></div></div>
 <div id="chest" class="screen safe hide"><div id="rays"></div><div class="box" style="position:relative"><h2 id="ctitle"></h2><div id="cicon">🎁</div><h2 id="cname"></h2><button class="big" id="bChest"></button></div></div>
 <div id="confetti"></div>
@@ -83,29 +69,33 @@
 <button id="camx" class="hide" aria-label="촬영 화면 전환">📷</button>
 </div>
 <div id="err" class="hide"></div>
-<script src="js/multi.js"></script>
-<script type="module" src="js/three-global.js"></script>
-<script defer src="js/core.js"></script>
-<script defer src="js/world.js"></script>
-<script defer src="js/data-models.js"></script>
-<script defer src="js/models.js"></script>
-<script defer src="js/course.js"></script>
-<script defer src="js/skier.js"></script>
-<script defer src="js/effects.js"></script>
-<script defer src="js/audio.js"></script>
-<script defer src="js/game.js"></script>
-<script defer src="js/physics.js"></script>
-<script defer src="js/camera.js"></script>
-<script defer src="js/render.js"></script>
-<script defer src="js/hud.js"></script>
-<script defer src="js/result.js"></script>
-<script defer src="js/menu.js"></script>
-<script defer src="js/flow.js"></script>
-<script defer src="js/capture.js"></script>
-<script defer src="js/input.js"></script>
-<script defer src="js/rotate-button.js"></script>
-<script defer src="js/versus-common.js"></script>
-<script defer src="js/versus.js"></script>
-<script defer src="js/main.js"></script>
+<script src="js/multi.js?v=1229q"></script>
+<script src="js/settings.js?v=1229q"></script>
+<script type="module" src="js/three-global.js?v=1229q"></script>
+<script defer src="js/quality.js?v=1229q"></script>
+<script defer src="js/controls.js?v=1229q"></script>
+<script defer src="js/core.js?v=1229q"></script>
+<script defer src="js/world.js?v=1229q"></script>
+<script defer src="js/data-models.js?v=1229q"></script>
+<script defer src="js/models.js?v=1229q"></script>
+<script defer src="js/course.js?v=1229q"></script>
+<script defer src="js/skier.js?v=1229q"></script>
+<script defer src="js/effects.js?v=1229q"></script>
+<script defer src="js/audio.js?v=1229q"></script>
+<script defer src="js/game.js?v=1229q"></script>
+<script defer src="js/physics.js?v=1229q"></script>
+<script defer src="js/camera.js?v=1229q"></script>
+<script defer src="js/render.js?v=1229q"></script>
+<script defer src="js/hud.js?v=1229q"></script>
+<script defer src="js/result.js?v=1229q"></script>
+<script defer src="js/menu.js?v=1229q"></script>
+<script defer src="js/flow.js?v=1229q"></script>
+<script defer src="js/capture.js?v=1229q"></script>
+<script defer src="js/input.js?v=1229q"></script>
+<script defer src="js/options.js?v=1229q"></script>
+<script defer src="js/rotate-button.js?v=1229q"></script>
+<script defer src="js/versus-common.js?v=1229q"></script>
+<script defer src="js/versus.js?v=1229q"></script>
+<script defer src="js/main.js?v=1229q"></script>
 </body>
 </html>

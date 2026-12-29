@@ -1,15 +1,5 @@
 'use strict';
-function settingsUI(){
- for(const b of document.querySelectorAll('.opt'))b.lastElementChild.textContent=opt[b.dataset.k]?'켜짐':'꺼짐';
-}
-function openSettings(){if(MP.on)return;G.paused=true;releaseAll();settingsUI();$('settings').classList.remove('hide')}
-function closeSettings(){G.paused=false;$('settings').classList.add('hide')}
-for(const b of document.querySelectorAll('.opt'))b.onclick=()=>{
- const k=b.dataset.k;opt[k]=!opt[k];store.set('aj_opt',opt);
- if(k==='sound'&&master)master.gain.value=opt.sound?.9:0;
- if(k==='shake')G.shake=0;if(k==='flash')G.flash=0;
- settingsUI();
-};
+function openSettings(){if(!MP.on)DPSettings.open()}
 
 let touchMode=false;
 function setTouch(){if(touchMode)return;touchMode=true;$('touch').classList.remove('hide');hint()}
@@ -18,9 +8,9 @@ if(window.matchMedia('(pointer:coarse)').matches)setTouch();
 const tap=(id,fn)=>$(id).addEventListener('click',e=>{initAudio();e.currentTarget.blur();fn()});
 tap('bStart',openSlots);tap('bDemo',startDemo);tap('bNext',nextRun);tap('bReel',startReel);tap('bShot',makeShots);tap('bSet2',openSettings);
 tap('bBack',()=>{screen='title';show('title')});
-tap('bSet',openSettings);tap('bClose',closeSettings);tap('bHome',()=>{if(slot&&screen==='game'&&!capMode)openHub();else toTitle()});tap('bAuto',toggleAuto);tap('bCam',cycleCapture);tap('camx',cycleCapture);
+tap('bSet',openSettings);tap('bHome',()=>{if(slot&&screen==='game'&&!capMode)openHub();else toTitle()});tap('bAuto',toggleAuto);tap('bCam',cycleCapture);tap('camx',cycleCapture);
 tap('bRetry',retry);tap('bMenu',()=>{if(slot)openHub();else toTitle()});tap('bShare',share);tap('bLink',copyLink);tap('bChest',tapReward);$('cicon').addEventListener('click',tapReward);
-tap('bFull',()=>{const d=document;if(d.fullscreenElement)d.exitFullscreen().catch(()=>{});else if(d.documentElement.requestFullscreen)d.documentElement.requestFullscreen().catch(()=>{})});tap('bAll',saveAll);tap('bGclose',()=>{screen='title';show('title')});
+tap('bAll',saveAll);tap('bGclose',()=>{screen='title';show('title')});
 
 $('jump').addEventListener('pointerdown',e=>{e.preventDefault();initAudio();if(!G.auto)press()});
 canvas.addEventListener('pointerdown',e=>{
@@ -52,9 +42,7 @@ for(const ev of ['pointerup','pointercancel','lostpointercapture'])joy.addEventL
 function keyAxis(){inp.key=(keys.up?1:0)-(keys.down?1:0);if(inp.key)inp.mouseT=0}
 const UP=['ArrowUp','ArrowLeft','KeyW','KeyA'],DOWN=['ArrowDown','ArrowRight','KeyS','KeyD'];
 window.addEventListener('keydown',e=>{
- const settingsOpen=!$('settings').classList.contains('hide');
- if(e.code==='Escape'){e.preventDefault();if(settingsOpen)closeSettings();else if(G.reel)exitReel();else if(capMode){capMode=0;setClean();fitStage()}else if(screen==='game')openSettings();return}
- if(settingsOpen)return;
+ if(e.code==='Escape'){e.preventDefault();if(G.reel)exitReel();else if(capMode){capMode=0;setClean();fitStage()}else if(screen==='game')openSettings();return}
  if(UP.includes(e.code)){keys.up=true;keyAxis();e.preventDefault()}
  if(DOWN.includes(e.code)){keys.down=true;keyAxis();e.preventDefault()}
  if(e.repeat)return;
