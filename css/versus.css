@@ -1,0 +1,8 @@
+body{--vq-bg:#fff3d9;--vq-ink:#3a120c;--vq-line:#7c120b}
+#bQuit{display:none;position:fixed;z-index:60;left:calc(10px + env(safe-area-inset-left));top:calc(50px + env(safe-area-inset-top));min-height:40px;padding:8px 14px;border:2px solid var(--vq-line);border-radius:10px;background:var(--vq-bg);color:var(--vq-ink);font:800 14px/1.2 inherit;font-family:inherit;cursor:pointer}
+.versus #bQuit{display:block}
+.versus #bHome,.versus #bSet,.versus #bAuto,.versus #bCam,.versus #best,.versus #sname{display:none!important}
+.versus #top{top:calc(44px + env(safe-area-inset-top))}
+
+#title #bVersus{width:auto;height:auto;padding:10px 20px;font-size:16px;font-weight:900;white-space:nowrap}
+@media (orientation:portrait){.versus #gauge,.versus #fever{margin-top:4px}.versus #top #gauge,.versus #top #fever{transform:translateX(38px);width:calc(100% - 170px)}}
