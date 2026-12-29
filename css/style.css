@@ -115,7 +115,9 @@ h1{font-size:clamp(38px,12vmin,84px);font-weight:900;line-height:1.05;background
 @keyframes spin{to{transform:rotate(360deg)}}
 #chest.open #rays{opacity:.35}
 #cicon{font-size:clamp(90px,28vmin,170px);line-height:1.1;animation:wob .5s ease-in-out infinite alternate;pointer-events:auto;cursor:pointer}
-#chest.open #cicon{animation:slam .5s cubic-bezier(.2,2,.4,1) both}
+#chest.open #cicon{animation:boxin .3s ease-out both;pointer-events:none}
+@keyframes boxin{from{opacity:0;transform:scale(.7)}}
+#bChest{position:relative;z-index:2}
 @keyframes wob{from{transform:rotate(-9deg) scale(1)}to{transform:rotate(9deg) scale(1.08)}}
 #duel{font-weight:800;padding:8px 16px;border-radius:20px;background:rgba(255,80,110,.8)}
 #err{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;background:#050a1c;z-index:20}
